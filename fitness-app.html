@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitPro — Programme Musculation</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f1f5f9;color:#1e293b;min-height:100vh}
+.container{max-width:480px;margin:0 auto;padding:1rem}
+.page{display:none}
+.page.active{display:block}
+
+/* AUTH */
+.auth-top{background:linear-gradient(160deg,#0f3460 0%,#1a1a2e 100%);padding:2.5rem 1.5rem 3rem;text-align:center;position:relative}
+.auth-logo{font-size:42px;margin-bottom:10px}
+.auth-top h1{font-size:26px;font-weight:700;color:#fff;margin-bottom:4px}
+.auth-top p{font-size:14px;color:rgba(255,255,255,0.65)}
+.auth-card{background:#fff;border-radius:20px 20px 0 0;margin-top:-20px;padding:1.5rem;min-height:calc(100vh - 180px)}
+.auth-tabs{display:flex;background:#f1f5f9;border-radius:12px;padding:4px;gap:4px;margin-bottom:1.5rem}
+.auth-tab{flex:1;padding:10px;border:none;border-radius:10px;font-size:14px;cursor:pointer;background:transparent;color:#64748b;font-weight:500;transition:all 0.15s}
+.auth-tab.active{background:#fff;color:#1e293b;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+.photo-upload-area{display:flex;flex-direction:column;align-items:center;margin-bottom:1.5rem}
+.photo-circle{width:90px;height:90px;border-radius:50%;background:#e2e8f0;border:3px dashed #94a3b8;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;margin-bottom:8px;transition:border-color 0.15s}
+.photo-circle:hover{border-color:#3b82f6}
+.photo-circle img{width:100%;height:100%;object-fit:cover}
+.photo-circle i{font-size:32px;color:#94a3b8}
+.photo-label{font-size:12px;color:#64748b}
+.fgroup{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem}
+.fgroup label{font-size:13px;color:#475569;font-weight:600}
+.finput{border:1.5px solid #e2e8f0;border-radius:10px;padding:11px 14px;font-size:14px;background:#fff;color:#1e293b;width:100%;outline:none;transition:border-color 0.15s}
+.finput:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,0.1)}
+.pw-wrap{position:relative}
+.pw-wrap .finput{padding-right:44px}
+.pw-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#94a3b8;font-size:18px}
+.btn-main{background:linear-gradient(135deg,#3b82f6,#2563eb);color:white;border:none;border-radius:12px;padding:14px 24px;font-size:15px;font-weight:700;cursor:pointer;width:100%;transition:opacity 0.15s;box-shadow:0 4px 12px rgba(59,130,246,0.3)}
+.btn-main:hover{opacity:0.92}
+.divider{display:flex;align-items:center;gap:12px;margin:1.25rem 0;color:#94a3b8;font-size:13px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#e2e8f0}
+.social-row{display:flex;gap:10px}
+.btn-social{flex:1;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px;background:#fff;cursor:pointer;font-size:13px;color:#475569;font-weight:500;transition:background 0.15s}
+.btn-social:hover{background:#f8fafc}
+.err-msg{color:#dc2626;font-size:12px;margin-top:6px;text-align:center;display:none}
+.switch-link{text-align:center;font-size:13px;color:#64748b;margin-top:1rem}
+.switch-link span{color:#3b82f6;cursor:pointer;font-weight:600}
+
+/* FORM PAGE */
+.top-bar{background:#fff;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:10}
+.user-chip{display:flex;align-items:center;gap:10px}
+.user-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #3b82f6}
+.user-avatar-init{width:36px;height:36px;border-radius:50%;background:#eff6ff;color:#3b82f6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:2px solid #3b82f6}
+.user-name{font-weight:600;font-size:14px}
+.logout-btn{background:none;border:none;color:#94a3b8;cursor:pointer;font-size:18px}
+.form-wrap{padding:1rem}
+.hero-banner{background:linear-gradient(135deg,#1a1a2e,#0f3460);border-radius:16px;padding:1.5rem;margin-bottom:1.25rem;text-align:center;color:#fff}
+.hero-banner h2{font-size:20px;font-weight:700;color:#fff;margin-bottom:4px}
+.hero-banner p{font-size:13px;opacity:0.65;color:#fff}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
+.goal-card{border:2px solid #e2e8f0;border-radius:14px;padding:1rem;cursor:pointer;transition:all 0.15s;text-align:center;background:#fff}
+.goal-card:hover{border-color:#93c5fd;background:#f0f9ff}
+.goal-card.selected{border-color:#3b82f6;background:#eff6ff}
+.goal-card.glutes{border-color:#e2e8f0}
+.goal-card.glutes.selected{border-color:#ec4899;background:#fdf2f8}
+.goal-card i{font-size:30px;margin-bottom:6px;display:block}
+.goal-title{font-size:13px;font-weight:700;color:#1e293b}
+.goal-sub{font-size:11px;color:#64748b;margin-top:3px}
+.goal-badge{font-size:10px;background:#fce7f3;color:#9d174d;border-radius:8px;padding:2px 6px;margin-top:5px;display:inline-block;font-weight:600}
+
+/* RESULT PAGE */
+.result-top{background:linear-gradient(160deg,#0f3460,#1a1a2e);padding:1.25rem;color:#fff}
+.result-top-inner{display:flex;align-items:center;gap:12px}
+.result-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.4);flex-shrink:0}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:1rem 0}
+.stat-card{background:#f1f5f9;border-radius:10px;padding:10px;text-align:center}
+.stat-val{font-size:19px;font-weight:700;color:#1e293b}
+.stat-lbl{font-size:10px;color:#64748b;margin-top:2px}
+.macro-bar{display:flex;gap:8px;margin-bottom:1rem}
+.macro-item{flex:1;text-align:center;padding:10px;border-radius:10px}
+.macro-item.p{background:#fef3c7;color:#92400e}
+.macro-item.c{background:#e0f2fe;color:#0369a1}
+.macro-item.f{background:#fce7f3;color:#9d174d}
+.macro-val{font-size:18px;font-weight:700}
+.macro-lbl{font-size:11px;margin-top:2px;font-weight:600}
+.tab-bar{display:flex;background:#f1f5f9;border-radius:12px;padding:4px;gap:4px;margin-bottom:1.25rem}
+.tab-btn{flex:1;padding:9px 4px;border:none;border-radius:10px;font-size:12px;cursor:pointer;background:transparent;color:#64748b;transition:all 0.15s;font-weight:500;white-space:nowrap}
+.tab-btn.active{background:#fff;color:#1e293b;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.week-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:1rem;scrollbar-width:none}
+.week-tabs::-webkit-scrollbar{display:none}
+.day-tab{flex-shrink:0;padding:7px 14px;border-radius:20px;border:1.5px solid #e2e8f0;font-size:12px;cursor:pointer;background:#fff;color:#64748b;transition:all 0.15s;white-space:nowrap;font-weight:500}
+.day-tab.active{background:#3b82f6;color:white;border-color:#3b82f6}
+.day-tab.active.glutes-mode{background:#ec4899;border-color:#ec4899}
+.day-tab.rest{background:#f8fafc;color:#94a3b8;font-style:italic}
+.ex-card{background:#fff;border-radius:14px;border:1px solid #e2e8f0;margin-bottom:10px;overflow:hidden;display:flex;align-items:stretch}
+.ex-photo{width:100px;height:85px;object-fit:cover;flex-shrink:0;background:#e2e8f0}
+.ex-photo-placeholder{width:100px;height:85px;background:linear-gradient(135deg,#f1f5f9,#e2e8f0);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.ex-body{padding:10px 12px;flex:1;display:flex;align-items:center;gap:8px}
+.ex-info{flex:1}
+.ex-name{font-size:13px;font-weight:700;color:#1e293b;margin-bottom:3px}
+.ex-tip{font-size:11px;color:#64748b;line-height:1.4}
+.ex-sets-col{text-align:right;flex-shrink:0}
+.ex-sets-big{font-size:17px;font-weight:700;color:#3b82f6}
+.ex-sets-big.pink{color:#ec4899}
+.ex-reps{font-size:10px;color:#64748b}
+.ex-rest{font-size:10px;color:#94a3b8}
+.rest-day-view{text-align:center;padding:2.5rem 1rem;background:#fff;border-radius:14px;border:1px solid #e2e8f0}
+.rest-day-view i{font-size:48px;color:#cbd5e1;margin-bottom:12px;display:block}
+.rest-day-view h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.rest-day-view p{font-size:13px;color:#64748b}
+.day-header{background:#fff;border-radius:14px;border:1px solid #e2e8f0;padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.day-header-emoji{font-size:28px}
+.day-header-info h3{font-size:15px;font-weight:700}
+.day-header-info p{font-size:12px;color:#64748b}
+.meal-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;margin-bottom:10px}
+.meal-head{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f8fafc;border-bottom:1px solid #f1f5f9}
+.meal-head i{font-size:17px;color:#3b82f6}
+.meal-head span{font-size:14px;font-weight:700;color:#1e293b;flex:1}
+.meal-kcal{font-size:11px;background:#dbeafe;color:#1d4ed8;border-radius:10px;padding:2px 8px;font-weight:600}
+.food-row{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-top:1px solid #f8fafc}
+.food-name{font-size:13px;color:#1e293b}
+.food-macro{font-size:11px;color:#94a3b8;text-align:right}
+.tip-card{background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:10px}
+.tip-card i{font-size:20px;color:#16a34a;flex-shrink:0}
+.tip-card h4{font-size:13px;font-weight:700;color:#166534;margin-bottom:3px}
+.tip-card p{font-size:12px;color:#15803d;line-height:1.5}
+.tip-card.pink{background:#fdf2f8;border-color:#f9a8d4}
+.tip-card.pink i{color:#ec4899}
+.tip-card.pink h4{color:#9d174d}
+.tip-card.pink p{color:#be185d}
+.back-row{display:flex;align-items:center;gap:8px;padding:12px 1rem 0;cursor:pointer;width:fit-content}
+.back-row i{font-size:18px;color:#64748b}
+.back-row span{font-size:14px;color:#64748b;font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- ===== PAGE AUTH ===== -->
+<div id="page-auth" class="page active">
+  <div class="auth-top">
+    <div class="auth-logo">🏋️</div>
+    <h1>FitPro</h1>
+    <p>Votre coach fitness personnalisé</p>
+  </div>
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="authTab('login')">Connexion</button>
+      <button class="auth-tab" id="tab-register" onclick="authTab('register')">Inscription</button>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="form-register">
+      <div class="photo-upload-area">
+        <div class="photo-circle" onclick="document.getElementById('photo-input').click()" id="photo-circle">
+          <i class="ti ti-camera"></i>
+        </div>
+        <span class="photo-label">Ajouter une photo de profil</span>
+        <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="previewPhoto(this)">
+      </div>
+      <div class="fgroup">
+        <label>Nom complet</label>
+        <input class="finput" type="text" id="reg-name" placeholder="Prénom Nom">
+      </div>
+      <div class="fgroup">
+        <label>Email</label>
+        <input class="finput" type="email" id="reg-email" placeholder="exemple@email.com">
+      </div>
+      <div class="fgroup">
+        <label>Mot de passe</label>
+        <div class="pw-wrap">
+          <input class="finput" type="password" id="reg-pw" placeholder="Minimum 6 caractères">
+          <button class="pw-eye" onclick="togglePw('reg-pw',this)" type="button"><i class="ti ti-eye"></i></button>
+        </div>
+      </div>
+      <div class="fgroup">
+        <label>Confirmer le mot de passe</label>
+        <div class="pw-wrap">
+          <input class="finput" type="password" id="reg-pw2" placeholder="Répétez le mot de passe">
+          <button class="pw-eye" onclick="togglePw('reg-pw2',this)" type="button"><i class="ti ti-eye"></i></button>
+        </div>
+      </div>
+      <p class="err-msg" id="reg-err">Veuillez remplir tous les champs.</p>
+      <button class="btn-main" onclick="register()">Créer mon compte</button>
+      <div class="switch-link">Déjà inscrit ? <span onclick="authTab('login')">Se connecter</span></div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="form-login" style="display:none">
+      <div class="fgroup" style="margin-top:0.5rem">
+        <label>Email</label>
+        <input class="finput" type="email" id="log-email" placeholder="exemple@email.com">
+      </div>
+      <div class="fgroup">
+        <label>Mot de passe</label>
+        <div class="pw-wrap">
+          <input class="finput" type="password" id="log-pw" placeholder="Votre mot de passe">
+          <button class="pw-eye" onclick="togglePw('log-pw',this)" type="button"><i class="ti ti-eye"></i></button>
+        </div>
+      </div>
+      <p class="err-msg" id="log-err">Email ou mot de passe incorrect.</p>
+      <button class="btn-main" onclick="login()" style="margin-top:0.25rem">Se connecter</button>
+      <div class="divider">ou continuer avec</div>
+      <div class="social-row">
+        <button class="btn-social" onclick="demoLogin()"><i class="ti ti-user" style="margin-right:6px"></i>Compte démo</button>
+      </div>
+      <div class="switch-link">Pas encore de compte ? <span onclick="authTab('register')">S'inscrire</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE FORM ===== -->
+<div id="page-form" class="page">
+  <div class="top-bar">
+    <div class="user-chip">
+      <div id="top-avatar-wrap"></div>
+      <span class="user-name" id="top-username"></span>
+    </div>
+    <button class="logout-btn" onclick="logout()" title="Déconnexion"><i class="ti ti-logout"></i></button>
+  </div>
+  <div class="form-wrap">
+    <div class="hero-banner">
+      <div style="font-size:32px;margin-bottom:6px">💪</div>
+      <h2>Mon programme</h2>
+      <p>Remplis ton profil pour un programme sur-mesure</p>
+    </div>
+
+    <p style="font-size:13px;font-weight:700;color:#475569;margin-bottom:8px">Informations physiques</p>
+    <div class="form-grid" style="margin-bottom:10px">
+      <div class="fgroup" style="margin-bottom:0">
+        <label>Âge</label>
+        <input class="finput" type="number" id="age" placeholder="25" min="15" max="80">
+      </div>
+      <div class="fgroup" style="margin-bottom:0">
+        <label>Genre</label>
+        <select class="finput" id="gender" onchange="toggleGlutes()">
+          <option value="">Sélectionner</option>
+          <option value="m">Homme</option>
+          <option value="f">Femme</option>
+        </select>
+      </div>
+      <div class="fgroup" style="margin-bottom:0">
+        <label>Poids (kg)</label>
+        <input class="finput" type="number" id="weight" placeholder="65" min="30" max="200">
+      </div>
+      <div class="fgroup" style="margin-bottom:0">
+        <label>Taille (cm)</label>
+        <input class="finput" type="number" id="height" placeholder="165" min="130" max="220">
+      </div>
+    </div>
+    <div class="fgroup" style="margin-bottom:1.5rem">
+      <label>Niveau d'activité</label>
+      <select class="finput" id="activity">
+        <option value="1.2">Sédentaire (peu ou pas d'exercice)</option>
+        <option value="1.375">Légèrement actif (1-3 jours/sem)</option>
+        <option value="1.55" selected>Modérément actif (3-5 jours/sem)</option>
+        <option value="1.725">Très actif (6-7 jours/sem)</option>
+      </select>
+    </div>
+
+    <p style="font-size:13px;font-weight:700;color:#475569;margin-bottom:8px">Votre objectif</p>
+    <div id="female-notice" style="display:none;background:#fdf2f8;border:1px solid #f9a8d4;border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:#9d174d;align-items:center;gap:8px">
+      <i class="ti ti-heart" style="color:#ec4899;font-size:16px"></i>
+      &nbsp;Programme fessiers intégré automatiquement dans les jours jambes 🍑
+    </div>
+    <div class="goal-grid" style="margin-bottom:1.5rem">
+      <div class="goal-card" onclick="selectGoal('gain')" id="goal-gain">
+        <i class="ti ti-trending-up" style="color:#3b82f6"></i>
+        <div class="goal-title">Prise de masse</div>
+        <div class="goal-sub">Développer du muscle</div>
+      </div>
+      <div class="goal-card" onclick="selectGoal('loss')" id="goal-loss">
+        <i class="ti ti-flame" style="color:#ef4444"></i>
+        <div class="goal-title">Perte de poids</div>
+        <div class="goal-sub">Brûler les graisses</div>
+      </div>
+    </div>
+
+    <p class="err-msg" id="form-err" style="display:none;margin-bottom:8px">Veuillez remplir tous les champs.</p>
+    <button class="btn-main" onclick="generate()"><i class="ti ti-player-play" style="margin-right:6px"></i>Générer mon programme</button>
+  </div>
+</div>
+
+<!-- ===== PAGE RESULT ===== -->
+<div id="page-result" class="page">
+  <div class="result-top">
+    <div class="back-row" onclick="goBack()" style="padding:0 0 12px">
+      <i class="ti ti-arrow-left" style="color:rgba(255,255,255,0.7)"></i>
+      <span style="color:rgba(255,255,255,0.7)">Modifier</span>
+    </div>
+    <div id="result-header"></div>
+  </div>
+  <div style="padding:1rem">
+    <div id="result-content"></div>
+  </div>
+</div>
+
+<script>
+// ==================== PHOTOS ====================
+const PHOTOS = {
+  squat:     'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=200&h=120&fit=crop&auto=format',
+  barbell:   'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=200&h=120&fit=crop&auto=format',
+  dumbbell:  'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=200&h=120&fit=crop&auto=format',
+  cable:     'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&h=120&fit=crop&auto=format',
+  machine:   'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=200&h=120&fit=crop&auto=format',
+  kettlebell:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=200&h=120&fit=crop&auto=format',
+  band:      'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=200&h=120&fit=crop&auto=format',
+  pullup:    'https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?w=200&h=120&fit=crop&auto=format',
+  cardio:    'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=200&h=120&fit=crop&auto=format',
+  bench:     'https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?w=200&h=120&fit=crop&auto=format',
+  hip:       'https://images.unsplash.com/photo-1607962837359-5e7e89f86776?w=200&h=120&fit=crop&auto=format',
+  yoga:      'https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=200&h=120&fit=crop&auto=format',
+  lunge:     'https://images.unsplash.com/photo-1594737626072-90dc274bc2bd?w=200&h=120&fit=crop&auto=format',
+  stepup:    'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=200&h=120&fit=crop&auto=format',
+  gym:       'https://images.unsplash.com/photo-1517838277336-5394bfb60b01?w=200&h=120&fit=crop&auto=format',
+};
+
+// ==================== PROGRAMS ====================
+// PROG[goal] = array of 4 weeks. Each week: {label, days[]}
+// Same muscle group each day, different exercises each week.
+const D = (label,name,emoji,ex)=>({label,name,emoji,ex});
+const R = (label,name,emoji)=>({label,name,emoji,rest:true});
+const E = (name,tip,sets,reps,rest,p)=>({name,tip,sets,reps,rest,p});
+
+const PROG = {
+gain:[
+// ── SEMAINE 1 ── Force de base
+{label:'S1 — Force',days:[
+  D('Lun','Jambes','🦵',[
+    E('Squat barre','Dos droit, genoux dans l\'axe des pieds','4','8-10','90s','squat'),
+    E('Presse à cuisses','Pieds écartés largeur épaules','3','10-12','75s','machine'),
+    E('Fentes marchées halt.','Grand pas, genou avant à 90°','3','12/jambe','60s','lunge'),
+    E('Leg curl couché','Ischio-jambiers, contraction finale','3','12-15','60s','machine'),
+    E('Extensions quad.','Machine, tempo lent en descente','3','15','60s','machine'),
+    E('Mollets debout','Amplitude complète, pause haute','4','20','45s','gym'),
+  ]),
+  D('Mar','Dos & Biceps','💪',[
+    E('Tractions pronation','Barre fixe ou assistée','4','6-10','90s','pullup'),
+    E('Rowing barre','Dos parallèle au sol, tirez nombril','3','8-10','90s','barbell'),
+    E('Tirage horizontal câble','Coudes rentrés, serrez omoplates','3','10-12','75s','cable'),
+    E('Tirage poulie haute','Grande poulie, prise large','3','12','60s','cable'),
+    E('Curl haltères alternés','Supination en remontant','3','12/bras','60s','dumbbell'),
+    E('Curl marteau','Prise neutre, cible long biceps','3','12','60s','dumbbell'),
+  ]),
+  R('Mer','Repos actif','🧘'),
+  D('Jeu','Épaules & Triceps','🎯',[
+    E('Développé militaire barre','Debout, gainage solide','4','8-10','90s','barbell'),
+    E('Élévations latérales halt.','Légèrement fléchi, contrôle descente','3','15','60s','dumbbell'),
+    E('Élévations frontales halt.','Alternées, bras légèrement fléchi','3','12','60s','dumbbell'),
+    E('Oiseau deltoïdes post.','Penché, coudes semi-fléchis','3','15','60s','dumbbell'),
+    E('Dips triceps (barres)','Corps droit, coudes serrés','3','10-15','75s','gym'),
+    E('Extension triceps câble','Corde ou barre droite, coudes fixes','3','15','60s','cable'),
+  ]),
+  D('Ven','Pectoraux','🫁',[
+    E('Développé couché barre','Omoplates serrées, descente contrôlée','4','6-10','90s','bench'),
+    E('Développé incliné halt.','Banc 30-45°, étire en bas','3','10-12','75s','dumbbell'),
+    E('Écarté câble croisé','Contraction maximale en haut','3','12-15','60s','cable'),
+    E('Pompes déclinées','Pieds sur banc, corps droit','3','max','60s','gym'),
+    E('Pec deck machine','Chemin guidé, coudes à hauteur épaules','3','15','60s','machine'),
+  ]),
+  D('Sam','Full Body & Cardio','🏃',[
+    E('Burpees','Explosif à la montée','3','12','60s','cardio'),
+    E('Kettlebell swing','Poussée hanches, bras relâchés','4','15','60s','kettlebell'),
+    E('Mountain climbers','Gainage solide, genoux poitrine','3','20/jambe','45s','yoga'),
+    E('Box jumps','Réception amortie, genoux fléchis','3','8','75s','stepup'),
+    E('Gainage planche','Corps aligné, respiration lente','3','45s','30s','yoga'),
+  ]),
+  R('Dim','Repos complet','😴'),
+]},
+// ── SEMAINE 2 ── Hypertrophie
+{label:'S2 — Hypertrophie',days:[
+  D('Lun','Jambes','🦵',[
+    E('Squat bulgare','Pied arrière sur banc, descente profonde','4','10/jambe','75s','lunge'),
+    E('Leg press incliné 45°','Pieds hauts pour fessiers & ischio','3','12','75s','machine'),
+    E('Deadlift roumain halt.','Hanches en arrière, dos droit','3','12','75s','dumbbell'),
+    E('Leg curl assis','Genou à 90°, contraction iso','3','15','60s','machine'),
+    E('Fentes latérales','Haltère, jambe droite en extension','3','12/jambe','60s','lunge'),
+    E('Mollets assis machine','Genoux à 90°, soléaire ciblé','4','20','45s','machine'),
+  ]),
+  D('Mar','Dos & Biceps','💪',[
+    E('Tractions supination','Prise serrée, biceps très sollicités','4','8','90s','pullup'),
+    E('Rowing haltère unilatéral','Appui sur banc, coude haut en fin','3','12/bras','75s','dumbbell'),
+    E('Tirage bas câble (prise serrée)','Coudes rentrés vers les hanches','3','12','60s','cable'),
+    E('Pull-over haltère','Dos sur banc, bras tendus en arc','3','12','60s','dumbbell'),
+    E('Curl barre EZ','Prise semi-pronée, moins de tension tendons','3','12','60s','barbell'),
+    E('Curl concentré','Coude sur cuisse, isolation totale','3','12/bras','60s','dumbbell'),
+  ]),
+  R('Mer','Repos actif','🧘'),
+  D('Jeu','Épaules & Triceps','🎯',[
+    E('Développé Arnold haltères','Rotation du poignet en montant','4','10','75s','dumbbell'),
+    E('Élévations latérales câble','Tension constante tout le mouvement','3','15','60s','cable'),
+    E('Upright row haltères','Coudes au-dessus des épaules','3','12','60s','dumbbell'),
+    E('Rear delt fly machine','Machine pour deltoïdes postérieurs','3','15','60s','machine'),
+    E('Kickback triceps halt.','Bras parallèle au sol, extension complète','3','12/bras','60s','dumbbell'),
+    E('French press haltères','EZ ou haltère, coudes fixes','3','12','60s','dumbbell'),
+  ]),
+  D('Ven','Pectoraux','🫁',[
+    E('Développé couché halt.','Prise neutre possible, amplitude max','4','10','75s','dumbbell'),
+    E('Développé décliné barre','Tête en bas, pectoraux inférieurs','3','10','75s','bench'),
+    E('Écarté haltères plat','Ouvrir large, coudes légèrement fléchis','3','12','60s','dumbbell'),
+    E('Dips lestés (pecs)','Inclinaison avant, chest dips','3','10','75s','gym'),
+    E('Crossover câble haut vers bas','Mouvement de câlin, serrage en bas','3','15','60s','cable'),
+  ]),
+  D('Sam','Full Body & Cardio','🏃',[
+    E('Thrusters haltères','Squat + développé enchaînés','4','10','75s','dumbbell'),
+    E('Battle ropes (simulation)','Ondulations rapides bras alternés','3','30s','60s','cardio'),
+    E('Jumping jacks','Cardio léger coordonné','3','30','45s','cardio'),
+    E('Burpees avec pompe','Pompe ajoutée avant le saut','3','10','75s','cardio'),
+    E('Planche latérale dynamique','Hanches qui montent et descendent','3','12/côté','30s','yoga'),
+  ]),
+  R('Dim','Repos complet','😴'),
+]},
+// ── SEMAINE 3 ── Intensité
+{label:'S3 — Intensité',days:[
+  D('Lun','Jambes','🦵',[
+    E('Front squat','Barre en avant, buste droit','4','8','90s','squat'),
+    E('Hack squat machine','Dos contre le pad, descente profonde','3','10','75s','machine'),
+    E('Good morning barre','Hanches arrière, étirement ischio','3','10','90s','barbell'),
+    E('Leg extension lent','4s en descente, brûlure intense','3','15','60s','machine'),
+    E('Fentes sautées','Alterner rapidement, explosif','3','16','60s','cardio'),
+    E('Mollets à une jambe','Unilatéral, amplitude maximale','3','15/jambe','45s','gym'),
+  ]),
+  D('Mar','Dos & Biceps','💪',[
+    E('Tractions lestées','Ceinture ou gilet lesté','4','6-8','120s','pullup'),
+    E('Rowing Pendlay','Barre au sol entre chaque rép.','3','8','90s','barbell'),
+    E('Face pull câble','Corde, tirer vers le front','3','15','60s','cable'),
+    E('Tirage poulie prise neutre','Prise en V, dos bas activé','3','12','60s','cable'),
+    E('Curl incliné haltères','Assis incliné, étirement biceps','3','12','60s','dumbbell'),
+    E('Curl Zottman','Supination montée, pronation descente','3','10','60s','dumbbell'),
+  ]),
+  R('Mer','Repos actif','🧘'),
+  D('Jeu','Épaules & Triceps','🎯',[
+    E('Push press barre','Légère impulsion jambes, explosif','4','8','90s','barbell'),
+    E('Élévations latérales penché','Déloïdes post. + lat. simultanés','3','15','60s','dumbbell'),
+    E('Face pull corde','Corde haute, rotation externe bras','3','15','60s','cable'),
+    E('Élévations Y-T-W','Couché face contre incliné, 3 angles','3','10 chacun','60s','dumbbell'),
+    E('Skull crusher EZ','Barre EZ, coudes fixes pointés haut','3','12','75s','barbell'),
+    E('Dips entre bancs','Poids du corps, coudes serrés','3','max','60s','gym'),
+  ]),
+  D('Ven','Pectoraux','🫁',[
+    E('Développé prise serrée','Mains à 30cm, triceps & pecs int.','4','10','75s','bench'),
+    E('Développé incliné barre','Prise large, angle 30°','3','8','90s','barbell'),
+    E('Écarté câble bas vers haut','Poulies basses, arc de bas en haut','3','12','60s','cable'),
+    E('Pompes archer','Un bras plié, l\'autre tendu, alterné','3','8/côté','75s','gym'),
+    E('Pec deck inversé','Deltoïdes post. en bonus','3','15','60s','machine'),
+  ]),
+  D('Sam','Full Body & Cardio','🏃',[
+    E('Man makers haltères','Pompe + rowing + squat + press','3','8','90s','dumbbell'),
+    E('Kettlebell snatch (léger)','Bras tendu au-dessus en fin','3','10/bras','75s','kettlebell'),
+    E('Bear crawl','4 pattes, dos plat, avancer 20m','3','20m','60s','yoga'),
+    E('Squat sauté','Descente profonde, saut maximal','3','10','75s','cardio'),
+    E('Hollow body hold','Bas du dos au sol, jambes tendues','3','30s','30s','yoga'),
+  ]),
+  R('Dim','Repos complet','😴'),
+]},
+// ── SEMAINE 4 ── Pic & Variation
+{label:'S4 — Pic',days:[
+  D('Lun','Jambes','🦵',[
+    E('Squat sumo haltère lourd','Pieds très écartés, descente lente','4','10','90s','dumbbell'),
+    E('Box squat barre','S\'asseoir sur boîte, rebond contrôlé','3','8','90s','squat'),
+    E('Nordic curl (ischio)','Genou fixé, descente lente, retenu','3','6','90s','yoga'),
+    E('Leg press pied étroit','Quadriceps isolés, descente profonde','3','15','60s','machine'),
+    E('Step-up chargé','Haltères, marche haute, fessier actif','3','12/jambe','60s','stepup'),
+    E('Mollets debout lestés','Gilet ou barre, amplitude totale','4','15','45s','gym'),
+  ]),
+  D('Mar','Dos & Biceps','💪',[
+    E('Tirage poulie prise serrée','V-bar, dos bas, omoplates serrées','4','10','75s','cable'),
+    E('Rowing machine assis','Machine Hammer Strength ou Smith','3','12','75s','machine'),
+    E('Shrugs barre lourde','Haussements d\'épaules, trapèzes','3','15','60s','barbell'),
+    E('Tirage horizontal barre','Penché, mains larges, coudes hauts','3','10','75s','barbell'),
+    E('Curl câble bas','Tension constante tout le mouvement','3','12','60s','cable'),
+    E('Curl marteau câble','Prise neutre, corde en V','3','12','60s','cable'),
+  ]),
+  R('Mer','Repos actif','🧘'),
+  D('Jeu','Épaules & Triceps','🎯',[
+    E('Développé militaire haltères debout','Stabilisation max, core activé','4','10','75s','dumbbell'),
+    E('Élévations 3 angles','Avant + latéral + arrière enchaîné','3','10 chacun','60s','dumbbell'),
+    E('L-fly rotation externe','Bras à 90°, rotation externe haltère','3','12','60s','dumbbell'),
+    E('Dips triceps lestés','Ceinture ou gilet, coudes serrés','3','10','90s','gym'),
+    E('Extension overhead câble','Poulie haute, bras tendus en avant','3','12','60s','cable'),
+    E('Diamond push-ups','Mains en diamant, triceps isolés','3','max','60s','gym'),
+  ]),
+  D('Ven','Pectoraux','🫁',[
+    E('Développé couché prise large','Amplitude maximale, échauffement++','4','8','90s','bench'),
+    E('Développé décliné halt.','Tête basse, pecs inférieurs ciblés','3','12','75s','dumbbell'),
+    E('Pull-over haltère couché','Étirement pecs & grand dorsal','3','12','75s','dumbbell'),
+    E('Pompes plyométriques','Mains décollent du sol, explosif','3','8','75s','gym'),
+    E('Crossover câble bas','Poulies basses, arc montant','3','15','60s','cable'),
+  ]),
+  D('Sam','Full Body & Cardio','🏃',[
+    E('Turkish get-up (léger)','Du sol au debout, haltère en l\'air','3','5/côté','90s','kettlebell'),
+    E('Sprint sur place 30s','Genoux hauts, bras en course','5','30s','30s','cardio'),
+    E('Circuit dips + tractions','Enchaîner sans repos entre les deux','3','8+8','90s','pullup'),
+    E('Gainage roue abdominale','Lent, dos droit, ne creuse pas','3','10','60s','gym'),
+    E('Gainage planche dynamique','Alternance haut-bas sur les bras','3','10','30s','yoga'),
+  ]),
+  R('Dim','Repos complet','😴'),
+]},
+],// end gain
+
+loss:[
+// ── SEMAINE 1 ──
+{label:'S1 — Cardio base',days:[
+  D('Lun','Jambes','🦵',[
+    E('Squat barre tempo','4s en descente, brûlure maximale','4','12','60s','squat'),
+    E('Fentes arrière halt.','Genou arrière effleure le sol','3','12/jambe','60s','lunge'),
+    E('Leg press pied haut','Fessiers & ischio ciblés','3','15','60s','machine'),
+    E('Leg curl assis','Contraction finale maintenue 2s','3','15','60s','machine'),
+    E('Mollets machine','Amplitude complète, lent','3','20','45s','machine'),
+  ]),
+  D('Mar','Dos & Cardio','💪',[
+    E('Tractions supination','Biceps + dos, prise serrée','3','max','90s','pullup'),
+    E('Rowing haltère unilatéral','Appui banc, coude haut en fin','3','12/bras','60s','dumbbell'),
+    E('Tirage poulie haute','Grande poulie prise large','3','15','60s','cable'),
+    E('Gainage roue abdo','Lent et contrôlé, dos plat','3','10','60s','yoga'),
+    E('HIIT vélo 20 min','30s sprint / 30s récup × 20','1','20 min','—','cardio'),
+  ]),
+  R('Mer','Repos actif','🧘'),
+  D('Jeu','Épaules & Core','🎯',[
+    E('Développé militaire halt. assis','Dos droit, tempo contrôlé','3','12','60s','dumbbell'),
+    E('Élévations latérales','Léger, tempo 3s en descente','3','20','45s','dumbbell'),
+    E('Face pull câble','Corde, hauteur visage','3','15','60s','cable'),
+    E('Russian twist','Pieds levés, rotation ample','3','20','45s','yoga'),
+    E('Crunch bicycle','Coude vers genou opposé','3','20','45s','yoga'),
+  ]),
+  D('Ven','HIIT Full Body','🔥',[
+    E('Circuit : squat+pompe+burpee','Enchaîner sans pause entre exos','4','10 chacun','90s','cardio'),
+    E('Fentes sautées','Alterner jambes explosif','3','20','60s','lunge'),
+    E('Kettlebell swing','Poussée hanches, bras relâchés','3','20','60s','kettlebell'),
+    E('Corde à sauter','Rythme rapide, chevilles souples','3','2 min','60s','cardio'),
+    E('Gainage planche','Corps aligné, tête neutre','3','60s','30s','yoga'),
+  ]),
+  D('Sam','Cardio doux','🚶',[
+    E('Marche rapide / jogging léger','Zone 2, on peut parler','1','35 min','—','cardio'),
+    E('Étirements dynamiques','Mobilité globale, 10 exercices','1','15 min','—','yoga'),
+  ]),
+  R('Dim','Repos complet','😴'),
+]},
+// ── SEMAINE 2 ──
+{label:'S2 — Brûle graisses',days:[
+  D('Lun','Jambes','🦵',[
+    E('Goblet squat haltère','Haltère poitrine, descente profonde','4','15','60s','dumbbell'),
+    E('Fentes marchées halt.','Haltères en main, grand pas','3','14/jambe','60s','lunge'),
+    E('Squat bulgare','Pied arrière sur banc','3','12/jambe','75s','lunge'),
+    E('Deadlift roumain halt.','Ischio ciblé, dos droit','3','12','75s','dumbbell'),
+    E('Mollets debout','Marches d\'escalier si possible','3','20','45s','gym'),
+  ]),
+  D('Mar','Dos & Cardio','💪',[
+    E('Tirage horizontal câble','Coudes rentrés, serrez omoplates','3','15','60s','cable'),
+    E('Rowing barre penché','Prise large, mains sous la barre','3','12','75s','barbell'),
+    E('Tractions pronation assistées','Machine ou élastique','3','10','75s','pullup'),
+    E('Russian twist lestée','Balle ou disque, pieds levés','3','20','45s','yoga'),
+    E('HIIT tapis 20 min','1min course / 30s marche × 13','1','20 min','—','cardio'),
+  ]),
+  R('Mer','Repos actif','🧘'),
+  D('Jeu','Épaules & Core','🎯',[
+    E('Push press haltères','Légère impulsion jambes, explosif','3','12','60s','dumbbell'),
+    E('Élévations frontales câble','Tension constante bras tendu','3','15','60s','cable'),
+    E('Upright row haltères','Coudes au-dessus épaules','3','12','60s','dumbbell'),
+    E('Planche latérale','Hanches levées, corps aligné','3','40s/côté','30s','yoga'),
+    E('Dead bug','Bas du dos collé sol, alternée','3','12/côté','45s','yoga'),
+  ]),
+  D('Ven','HIIT Full Body','🔥',[
+    E('Thrusters haltères légers','Squat + développé enchaîné','4','12','75s','dumbbell'),
+    E('Box jumps','Monter sur banc, descendre prudemment','3','10','75s','stepup'),
+    E('Mountain climbers rapides','Max vitesse, 30 secondes','3','30s','45s','yoga'),
+    E('Battle ropes simulation','Ondulations bras alternés rapides','3','30s','60s','cardio'),
+    E('Side planche dynamique','Hanches qui montent/descendent','3','10/côté','30s','yoga'),
+  ]),
+  D('Sam','Cardio doux','🚶',[
+    E('Vélo ou elliptique','Rythme modéré régulier','1','40 min','—','cardio'),
+    E('Yoga étirements','10 postures, 30s chacune','1','15 min','—','yoga'),
+  ]),
+  R('Dim','Repos complet','😴'),
+]},
+// ── SEMAINE 3 ──
+{label:'S3 — Intensification',days:[
+  D('Lun','Jambes','🦵',[
+    E('Squat sumo barre','Pieds très écartés, pointes dehors','4','12','75s','squat'),
+    E('Step-up chargé','Haltères, marche haute, fessier','3','12/jambe','60s','stepup'),
+    E('Fentes latérales halt.','Jambe droite tendue, hanche basse','3','12/jambe','60s','lunge'),
+    E('Nordic curl','Genou fixé, descente lente','3','6','90s','yoga'),
+    E('Mollets à une jambe','Unilatéral, marche ou step','3','15/jambe','45s','gym'),
+  ]),
+  D('Mar','Dos & Cardio','💪',[
+    E('Pull-over haltère','Dos sur banc, bras en arc large','3','12','60s','dumbbell'),
+    E('Rowing machine Hammer','Machine, coudes serrés','3','12','75s','machine'),
+    E('Face pull câble corde','Rotation externe, épaules saines','3','15','60s','cable'),
+    E('Planche dynamique','Montée sur les mains alternée','3','10','60s','yoga'),
+    E('Stepping cardio 20 min','Step, elliptique ou escaliers','1','20 min','—','cardio'),
+  ]),
+  R('Mer','Repos actif','🧘'),
+  D('Jeu','Épaules & Core','🎯',[
+    E('Développé Arnold','Rotation poignets, amplitude max','3','12','60s','dumbbell'),
+    E('Rear delt fly machine','Coudes légèrement fléchis','3','15','60s','machine'),
+    E('Élévations Y-T-W','Couché incliné, 3 angles enchaînés','3','8 chacun','60s','dumbbell'),
+    E('V-ups complets','Jambes et buste simultanés','3','15','45s','yoga'),
+    E('Mountain climbers croisés','Genou vers coude opposé','3','20','45s','yoga'),
+  ]),
+  D('Ven','HIIT Full Body','🔥',[
+    E('Man makers légers','Pompe+rowing+squat+press enchaîné','3','8','90s','dumbbell'),
+    E('Jumping lunges','Fentes sautées alternées','3','20','60s','lunge'),
+    E('Burpees avec pompe','Pompe au sol avant le saut','3','10','75s','cardio'),
+    E('Jump squat lestée','Petits haltères, explosif','3','12','75s','dumbbell'),
+    E('Planche touchers épaules','Stabilisation anti-rotation','3','12/côté','30s','yoga'),
+  ]),
+  D('Sam','Cardio doux','🚶',[
+    E('Natation ou marche soutenue','Zone 2, constante 40-45 min','1','45 min','—','cardio'),
+    E('Foam rolling','Rouleau, récupération musculaire','1','15 min','—','yoga'),
+  ]),
+  R('Dim','Repos complet','😴'),
+]},
+// ── SEMAINE 4 ──
+{label:'S4 — Pic brûlage',days:[
+  D('Lun','Jambes','🦵',[
+    E('Circuit jambes sans pause','Squat+fente+leg press enchaîné','4','10 chacun','90s','machine'),
+    E('Box jumps sur banc','Descendre prudemment','3','10','75s','stepup'),
+    E('Split squat isométrique','Tenir la position basse 20s','3','6/jambe','60s','lunge'),
+    E('Leg curl couché','Tempo lent, 4s en descente','3','15','60s','machine'),
+    E('Mollets sautés','Petits sauts sur pointes de pieds','3','20','45s','gym'),
+  ]),
+  D('Mar','Dos & Cardio','💪',[
+    E('Tractions lestées','Ceinture, 3-4kg ajoutés','3','8','120s','pullup'),
+    E('Rowing Pendlay','Barre repose sol entre chaque rép','3','8','90s','barbell'),
+    E('Tirage bas câble prise serrée','V-bar, coudes vers hanches','3','12','60s','cable'),
+    E('Crunch bicycle rapide','Max vitesse 30 secondes','3','30s','45s','yoga'),
+    E('HIIT corde à sauter 20min','30s sprint / 30s marche × 20','1','20 min','—','cardio'),
+  ]),
+  R('Mer','Repos actif','🧘'),
+  D('Jeu','Épaules & Core','🎯',[
+    E('Développé militaire barre debout','Lourd, gainage maximal','3','10','75s','barbell'),
+    E('Élévations 3 angles halt.','Avant + latéral + arrière enchaîné','3','10 chacun','60s','dumbbell'),
+    E('Face pull corde haute','Rotation externe, épaules saines','3','15','60s','cable'),
+    E('Flutter kicks','Dos au sol, jambes tendues alternées','3','20/jambe','45s','yoga'),
+    E('Hollow body hold','Corps en arc, tension abdominale','3','30s','30s','yoga'),
+  ]),
+  D('Ven','HIIT Full Body','🔥',[
+    E('Turkish get-up léger','Haltère léger, chaque côté','3','5/côté','90s','kettlebell'),
+    E('Sprint sur place 30s/30s','Genoux hauts × 8 rounds','8','30s','30s','cardio'),
+    E('Fentes sautées + pompes','5 fentes + 5 pompes enchaîné','3','3 rounds','90s','lunge'),
+    E('Gainage roue abdo','Contrôlé, ne creuse pas le dos','3','10','60s','gym'),
+    E('V-ups lestés','Balle légère entre les mains','3','12','45s','yoga'),
+  ]),
+  D('Sam','Cardio doux','🚶',[
+    E('Trail léger ou marche inclinée','Rythme léger, profiter du plein air','1','35 min','—','cardio'),
+    E('Étirements profonds','10 postures, 45s chacune','1','15 min','—','yoga'),
+  ]),
+  R('Dim','Repos complet','😴'),
+]},
+],// end loss
+
+glutes:[
+// ── SEMAINE 1 ──
+{label:'S1 — Éveil fessiers',days:[
+  D('Lun','Fessiers & Ischio','🍑',[
+    E('Hip thrust barre','Dos sur banc, bassin monte haut','4','12','75s','hip'),
+    E('Squat sumo haltère','Pieds très écartés, pointes dehors','3','15','60s','dumbbell'),
+    E('Kickback câble bas','Genou fléchi, fessier contracté en haut','3','15/jambe','45s','cable'),
+    E('Leg curl couché','Ischio-jambiers, contraction finale','3','15','60s','machine'),
+    E('Abductions machine assise','Écarter les genoux vers l\'ext.','3','20','45s','machine'),
+    E('Pont fessier unilatéral','Au sol, jambe tendue levée','3','15/jambe','30s','yoga'),
+  ]),
+  D('Mar','Dos & Épaules','💎',[
+    E('Tirage horizontal câble','Coudes rentrés, omoplates serrées','3','12','60s','cable'),
+    E('Rowing haltère unilatéral','Appui banc, coude haut en fin','3','12/bras','60s','dumbbell'),
+    E('Tirage poulie haute','Grande poulie, prise large','3','12','60s','cable'),
+    E('Développé épaules halt.','Assis, dos droit, contrôlé','3','12','60s','dumbbell'),
+    E('Élévations latérales','Coudes légèrement fléchis','3','15','45s','dumbbell'),
+    E('Face pull câble','Corde à hauteur des yeux','3','15','45s','cable'),
+  ]),
+  R('Mer','Repos / Yoga','🧘'),
+  D('Jeu','Fessiers & Quad','🍑',[
+    E('Squat goblet haltère','Haltère poitrine, descente profonde','4','15','60s','dumbbell'),
+    E('Fentes arrière haltères','Grand pas, dos droit','3','12/jambe','60s','lunge'),
+    E('Hip thrust unilatéral','Une jambe tendue, bassin haut','3','12/jambe','60s','hip'),
+    E('Leg press pied haut & large','Position haute pour les fessiers','3','15','60s','machine'),
+    E('Step-up sur banc','Monter lentement, fessier en travail','3','12/jambe','45s','stepup'),
+    E('Abductions élastique debout','Bande chevilles, jambe ouverte','3','20/jambe','30s','band'),
+  ]),
+  D('Ven','Core & HIIT','🔥',[
+    E('Squat sauté','Descente profonde, saut explosif','3','15','60s','cardio'),
+    E('Fentes sautées','Alterner jambes en l\'air','3','20','60s','lunge'),
+    E('Crunch bicycle','Coude vers genou opposé','3','20','45s','yoga'),
+    E('Planche latérale','Hanches levées, corps aligné','3','30s/côté','30s','yoga'),
+    E('Dead bug','Bas du dos au sol, alternée lente','3','12/côté','45s','yoga'),
+    E('Corde à sauter','Cardio final de séance','3','2 min','60s','cardio'),
+  ]),
+  D('Sam','Full Body léger','✨',[
+    E('Hip thrust poids du corps','Fort squeeze en haut, tenir 2s','4','20','30s','hip'),
+    E('Squat sumo élastique','Bande autour des genoux','3','20','30s','band'),
+    E('Kickback quadrupédie','Dos plat, genou à 90°','3','15/jambe','30s','yoga'),
+    E('Marche rapide 30 min','Légèrement inclinée si possible','1','30 min','—','cardio'),
+  ]),
+  R('Dim','Repos complet','😴'),
+]},
+// ── SEMAINE 2 ──
+{label:'S2 — Isolation & charge',days:[
+  D('Lun','Fessiers & Ischio','🍑',[
+    E('Hip thrust unilatéral barre','Poids sur une seule jambe','4','10/jambe','75s','hip'),
+    E('Deadlift roumain haltères','Hanches arrière, dos plat, ischio','3','12','75s','dumbbell'),
+    E('Kickback quadrupédie lestée','Cheville lestée, genou 90°','3','15/jambe','45s','yoga'),
+    E('Leg curl assis','Genou 90°, contraction iso 2s','3','15','60s','machine'),
+    E('Clamshell élastique','Bande genoux, rotation externe','3','20/côté','30s','band'),
+    E('Pont fessier bilatéral lent','4s montée, 4s descente','3','15','45s','yoga'),
+  ]),
+  D('Mar','Dos & Épaules','💎',[
+    E('Rowing barre','Prise large, mains sous barre','3','12','75s','barbell'),
+    E('Tractions supination','Prise serrée, biceps activés','3','8','90s','pullup'),
+    E('Tirage bas câble prise serrée','V-bar, dos bas activé','3','12','60s','cable'),
+    E('Développé Arnold','Rotation poignets en montant','3','12','60s','dumbbell'),
+    E('Élévations frontales halt.','Bras légèrement fléchi','3','12','45s','dumbbell'),
+    E('Rear delt fly haltères','Penché, coudes semi-fléchis','3','15','45s','dumbbell'),
+  ]),
+  R('Mer','Repos / Yoga','🧘'),
+  D('Jeu','Fessiers & Quad','🍑',[
+    E('Squat sumo goblet lourd','Haltère lourd, pieds très écartés','4','12','75s','dumbbell'),
+    E('Split squat bulgare','Pied arrière sur banc, profond','3','10/jambe','75s','lunge'),
+    E('Hip thrust avec bande','Bande sur hanches + poids','3','12','75s','hip'),
+    E('Fentes marchées lestées','Haltères lourds, grand pas','3','12/jambe','60s','lunge'),
+    E('Step-up latéral sur banc','Monter de côté, fessier med.','3','12/jambe','45s','stepup'),
+    E('Clamshell lestée','Poids sur cuisse, rotation ext.','3','15/côté','30s','band'),
+  ]),
+  D('Ven','Core & HIIT','🔥',[
+    E('Burpees','Explosif à la montée, saut haut','3','12','60s','cardio'),
+    E('Mountain climbers','Max vitesse, 30 secondes','3','30s','45s','yoga'),
+    E('Russian twist lestée','Balle ou disque, pieds levés','3','20','45s','yoga'),
+    E('Side planche étoile','Bras + jambe levés','3','20s/côté','30s','yoga'),
+    E('Hollow body hold','Tension abdominale totale','3','25s','30s','yoga'),
+    E('Jumping jacks','Cardio de fin','3','30','30s','cardio'),
+  ]),
+  D('Sam','Full Body léger','✨',[
+    E('Pont fessier isométrique tenu','Bassin haut, tenir 30s × 4','4','30s','30s','yoga'),
+    E('Fentes poids du corps','Lentes et profondes','3','15/jambe','30s','lunge'),
+    E('Abductions allongée','Sur le côté, jambe du dessus','3','20/côté','30s','band'),
+    E('Marche inclinée 30 min','Légèrement inclinée, pace régulière','1','30 min','—','cardio'),
+  ]),
+  R('Dim','Repos complet','😴'),
+]},
+// ── SEMAINE 3 ──
+{label:'S3 — Force fessiers',days:[
+  D('Lun','Fessiers & Ischio','🍑',[
+    E('Hip thrust haltère lourd','Haltère sur les hanches, lourd','4','10','90s','hip'),
+    E('Squat sumo large lestée','Très écartée, haltère entre jambes','3','12','75s','dumbbell'),
+    E('Kickback debout élastique','Bande cheville, genou fléchi','3','20/jambe','45s','band'),
+    E('Nordic curl ischio','Genou fixé, descente très lente','3','5','90s','yoga'),
+    E('Abductions debout câble','Poulie basse, jambe ouverte côté','3','15/jambe','45s','cable'),
+    E('Frog pump','Plantes de pied jointes, dos au sol','3','20','30s','yoga'),
+  ]),
+  D('Mar','Dos & Épaules','💎',[
+    E('Pull-over haltère','Dos sur banc, bras en grand arc','3','12','60s','dumbbell'),
+    E('Rowing machine Hammer','Machine, coudes rentrés','3','12','75s','machine'),
+    E('Tractions prise neutre','Paumes face à face (si barre)','3','8','90s','pullup'),
+    E('Push press haltères','Légère impulsion jambes, explosif','3','10','75s','dumbbell'),
+    E('Upright row câble','Corde ou barre, coudes hauts','3','12','60s','cable'),
+    E('Oiseau debout haltères','Penché, arc large arrière','3','15','45s','dumbbell'),
+  ]),
+  R('Mer','Repos / Yoga','🧘'),
+  D('Jeu','Fessiers & Quad','🍑',[
+    E('Squat barre arrière bas','Barre sur trapèzes bas, fessiers++','4','10','90s','squat'),
+    E('Fentes latérales haltères','Jambe droite tendue en extension','3','12/jambe','60s','lunge'),
+    E('Hip thrust banc poids corps','Focus : vitesse & squeeze','4','15','45s','hip'),
+    E('Leg press pied large & haut','Fessiers & ischio actifs','3','15','60s','machine'),
+    E('Reverse lunge haltères','Pas arrière, genou effleure sol','3','12/jambe','60s','lunge'),
+    E('Donkey kicks élastique','Bande cheville, jambe arrière','3','20/jambe','30s','band'),
+  ]),
+  D('Ven','Core & HIIT','🔥',[
+    E('Thrusters haltères légers','Squat + développé enchaîné','3','12','75s','dumbbell'),
+    E('Fentes sautées 180°','Saut + rotation, atterrir fente','3','10/côté','60s','lunge'),
+    E('V-ups complets','Jambes et buste simultanés','3','15','45s','yoga'),
+    E('Planche avec rotation','Rotation hanche vers sol alternée','3','10/côté','30s','yoga'),
+    E('Flutter kicks','Jambes tendues alternées rapides','3','20/jambe','45s','yoga'),
+    E('High knees sprint','Genoux hauts, bras en course','3','30s','45s','cardio'),
+  ]),
+  D('Sam','Full Body léger','✨',[
+    E('Hip thrust avec bande légère','Bande sur genoux, amplitude max','4','20','30s','band'),
+    E('Squat sauté léger','Petit saut, focus fessiers','3','15','30s','cardio'),
+    E('Clamshell élastique','Rotation externe de hanche','3','20/côté','30s','band'),
+    E('Jogging léger 20 min','Récupération active','1','20 min','—','cardio'),
+  ]),
+  R('Dim','Repos complet','😴'),
+]},
+// ── SEMAINE 4 ──
+{label:'S4 — Pic fessiers',days:[
+  D('Lun','Fessiers & Ischio','🍑',[
+    E('Barbell glute bridge au sol','Barre sur hanches, pieds proches','4','12','75s','hip'),
+    E('Deadlift roumain barre','Charge lourde, ischio étirement max','3','10','90s','barbell'),
+    E('Kickback machine','Machine dédiée ou câble bas','3','15/jambe','45s','cable'),
+    E('Leg curl couché lent','4s en descente, ischio brûlure','3','12','60s','machine'),
+    E('Side-lying abduction','Allongée côté, jambe du dessus','3','20/côté','30s','yoga'),
+    E('Pont isométrique tenu','Bassin en haut, tenir 3s','3','15','30s','yoga'),
+  ]),
+  D('Mar','Dos & Épaules','💎',[
+    E('Tirage horizontal barre','Prise large, coudes hauts','3','10','75s','barbell'),
+    E('Rowing Pendlay','Barre sol entre rép., explosif','3','8','90s','barbell'),
+    E('Tirage poulie prise serrée','V-bar, dos bas activé','3','12','60s','cable'),
+    E('Développé militaire barre','Debout, gainage solide','3','10','75s','barbell'),
+    E('Y-T-W haltères','Couché incliné, 3 angles fessiers haut','3','8 chacun','60s','dumbbell'),
+    E('Face pull corde','Rotation externe, épaules en santé','3','15','45s','cable'),
+  ]),
+  R('Mer','Repos / Yoga','🧘'),
+  D('Jeu','Fessiers & Quad','🍑',[
+    E('Hip thrust barre lourd','Charge max, bassin haut, tenir 1s','4','8','90s','hip'),
+    E('Squat sauté lestée','Petits haltères, explosif','4','12','75s','dumbbell'),
+    E('Fentes arrière sautées','Alterner côtés en l\'air','3','16','60s','lunge'),
+    E('Hack squat machine','Dos contre pad, descente profonde','3','12','75s','machine'),
+    E('Box step-up chargé','Marche haute, haltères lourds','3','10/jambe','60s','stepup'),
+    E('Hip abduction câble debout','Poulie basse, jambe s\'ouvre côté','3','15/jambe','45s','cable'),
+  ]),
+  D('Ven','Core & HIIT','🔥',[
+    E('Squat + overhead press','Enchaîner squat + press haltères','3','12','75s','dumbbell'),
+    E('Box jumps','Monter sur banc, descendre prudem.','3','10','75s','stepup'),
+    E('Crunch obliques lestés','Disque ou balle, rotation lat.','3','15/côté','45s','yoga'),
+    E('Planche dynamique','Montée sur mains alternée','3','10','30s','yoga'),
+    E('Leg raises','Dos au sol, jambes tendues en l\'air','3','15','45s','yoga'),
+    E('Corde à sauter sprint','30s effort maximal','4','30s','30s','cardio'),
+  ]),
+  D('Sam','Full Body léger','✨',[
+    E('Circuit fessiers au sol','Pont+kickback+clamshell, 10 chacun','4','1 circuit','45s','yoga'),
+    E('Step-touch cardio','Cardio doux latéral rythmé','3','2 min','30s','cardio'),
+    E('Side steps élastique','Bande genoux, pas latéraux','3','20 pas','30s','band'),
+    E('Stretching fessiers','Pigeon, 4 chiffre, 45s par pose','1','15 min','—','yoga'),
+  ]),
+  R('Dim','Repos complet','😴'),
+]},
+],// end glutes
+};
+
+const MEALS = {
+  gain:{meals:[
+    {name:'Petit-déjeuner',icon:'ti-sun',kcal:650,foods:[
+      {n:'Flocons d\'avoine (100g)',m:'Glucides: 60g | Prot: 12g'},
+      {n:'Banane',m:'Glucides: 27g | Fibres'},
+      {n:'Œufs entiers x3',m:'Prot: 18g | Lipides: 15g'},
+      {n:'Lait demi-écrémé (250ml)',m:'Prot: 8g | Calcium'}
+    ]},
+    {name:'Collation matin',icon:'ti-apple',kcal:300,foods:[
+      {n:'Yaourt grec nature (200g)',m:'Prot: 20g'},
+      {n:'Noix de cajou (30g)',m:'Lipides: 15g | Magnésium'},
+      {n:'Fruit de saison',m:'Vitamines | Fibres'}
+    ]},
+    {name:'Déjeuner',icon:'ti-tools-kitchen-2',kcal:700,foods:[
+      {n:'Poulet grillé (200g)',m:'Prot: 46g'},
+      {n:'Riz basmati (150g cru)',m:'Glucides: 120g'},
+      {n:'Légumes variés sautés',m:'Fibres | Vitamines'},
+      {n:'Huile d\'olive (1 c.s.)',m:'Lipides sains: 14g'}
+    ]},
+    {name:'Collation post-training',icon:'ti-bolt',kcal:400,foods:[
+      {n:'Whey protéine (30g)',m:'Prot: 24g'},
+      {n:'Patate douce (200g)',m:'Glucides: 40g'},
+      {n:'Beurre de cacahuète (20g)',m:'Lipides: 12g'}
+    ]},
+    {name:'Dîner',icon:'ti-moon',kcal:600,foods:[
+      {n:'Saumon (200g)',m:'Prot: 40g | Oméga-3'},
+      {n:'Quinoa (100g cru)',m:'Glucides: 60g | Prot: 14g'},
+      {n:'Brocoli vapeur (200g)',m:'Fibres | Vitamine C'},
+      {n:'Avocat (½)',m:'Lipides sains: 15g'}
+    ]}
+  ]},
+  loss:{meals:[
+    {name:'Petit-déjeuner',icon:'ti-sun',kcal:400,foods:[
+      {n:'Œufs brouillés x3',m:'Prot: 18g | Rassasiant'},
+      {n:'Épinards sautés',m:'Faible calorie | Fer'},
+      {n:'Pain complet x1 tranche',m:'Glucides complexes: 15g'},
+      {n:'Thé vert ou café noir',m:'Métabolisme | Antioxydants'}
+    ]},
+    {name:'Collation',icon:'ti-apple',kcal:180,foods:[
+      {n:'Yaourt grec 0% (150g)',m:'Prot: 15g | Faible cal.'},
+      {n:'Framboises ou myrtilles',m:'Antioxydants | Fibres'}
+    ]},
+    {name:'Déjeuner',icon:'ti-tools-kitchen-2',kcal:500,foods:[
+      {n:'Blanc de poulet (180g)',m:'Prot: 41g | Faible gras'},
+      {n:'Légumes grillés (300g)',m:'Fibres | Volume'},
+      {n:'Lentilles (100g cuites)',m:'Prot: 9g | Glucides: 20g'},
+      {n:'Huile d\'olive (½ c.s.)',m:'Lipides sains: 7g'}
+    ]},
+    {name:'Collation post-training',icon:'ti-bolt',kcal:220,foods:[
+      {n:'Whey protéine isolat (30g)',m:'Prot: 26g | Pauvre en gras'},
+      {n:'Pomme',m:'Glucides naturels: 25g'}
+    ]},
+    {name:'Dîner',icon:'ti-moon',kcal:380,foods:[
+      {n:'Cabillaud ou thon (200g)',m:'Prot: 42g | Très maigre'},
+      {n:'Haricots verts (200g)',m:'Fibres | Très faible cal.'},
+      {n:'Tomates cerise + Cottage cheese',m:'Vitamine C | Prot: 12g'}
+    ]}
+  ]},
+  glutes:{meals:[
+    {name:'Petit-déjeuner',icon:'ti-sun',kcal:500,foods:[
+      {n:'Flocons d\'avoine (80g)',m:'Glucides: 48g | Fibres'},
+      {n:'Yaourt grec 2% (150g)',m:'Prot: 15g'},
+      {n:'Myrtilles (100g)',m:'Antioxydants | Fibres'},
+      {n:'Amandes (20g)',m:'Lipides sains | Vitamine E'}
+    ]},
+    {name:'Collation matin',icon:'ti-apple',kcal:250,foods:[
+      {n:'Banane + beurre d\'amande (20g)',m:'Glucides: 32g | Lipides: 12g'},
+      {n:'Lait végétal (200ml)',m:'Calcium | Faible cal.'}
+    ]},
+    {name:'Déjeuner',icon:'ti-tools-kitchen-2',kcal:600,foods:[
+      {n:'Saumon ou thon (150g)',m:'Prot: 36g | Oméga-3'},
+      {n:'Patate douce (200g)',m:'Glucides complexes: 34g'},
+      {n:'Brocoli + courgettes vapeur',m:'Fibres | Vitamines'},
+      {n:'Huile d\'olive (1 c.s.)',m:'Oméga-9 | Anti-inflammatoire'}
+    ]},
+    {name:'Collation post-training',icon:'ti-bolt',kcal:300,foods:[
+      {n:'Whey protéine (25g)',m:'Prot: 20g | Rapide'},
+      {n:'Riz soufflé (30g)',m:'Glucides rapides: 25g'},
+      {n:'Banane petite',m:'Potassium | Glucides: 20g'}
+    ]},
+    {name:'Dîner',icon:'ti-moon',kcal:480,foods:[
+      {n:'Poulet grillé (170g)',m:'Prot: 39g | Maigre'},
+      {n:'Quinoa (80g cru)',m:'Prot: 11g | Glucides: 50g'},
+      {n:'Épinards + tomates',m:'Fer | Lycopène'},
+      {n:'Avocat (¼)',m:'Lipides sains: 8g'}
+    ]}
+  ]}
+};
+
+// ==================== AUTH ====================
+let currentUser = null;
+let photoDataUrl = null;
+
+// Stockage en mémoire (fonctionne toujours en local file://)
+const USERS_DB = {};
+
+// Tentative localStorage avec fallback silencieux
+function saveUsers(){
+  try{ localStorage.setItem('fitpro_users', JSON.stringify(USERS_DB)); }catch(e){}
+}
+function loadUsers(){
+  try{
+    const saved = localStorage.getItem('fitpro_users');
+    if(saved){ const data=JSON.parse(saved); Object.assign(USERS_DB, data); }
+  }catch(e){}
+}
+loadUsers();
+
+function authTab(t){
+  document.getElementById('tab-login').classList.toggle('active', t==='login');
+  document.getElementById('tab-register').classList.toggle('active', t==='register');
+  document.getElementById('form-login').style.display = t==='login' ? 'block' : 'none';
+  document.getElementById('form-register').style.display = t==='register' ? 'block' : 'none';
+  document.getElementById('reg-err').style.display='none';
+  document.getElementById('log-err').style.display='none';
+}
+
+function togglePw(id, btn){
+  const inp = document.getElementById(id);
+  const showing = inp.type==='text';
+  inp.type = showing ? 'password' : 'text';
+  btn.querySelector('i').className = showing ? 'ti ti-eye' : 'ti ti-eye-off';
+}
+
+function previewPhoto(input){
+  if(!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    photoDataUrl = e.target.result;
+    const circle = document.getElementById('photo-circle');
+    circle.innerHTML = `<img src="${photoDataUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function register(){
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pw = document.getElementById('reg-pw').value;
+  const pw2 = document.getElementById('reg-pw2').value;
+  const err = document.getElementById('reg-err');
+  err.style.display='none';
+
+  if(!name){err.textContent='Veuillez entrer votre nom.';err.style.display='block';return;}
+  if(!email || !email.includes('@')){err.textContent='Veuillez entrer un email valide.';err.style.display='block';return;}
+  if(!pw || pw.length < 6){err.textContent='Le mot de passe doit faire au moins 6 caractères.';err.style.display='block';return;}
+  if(pw !== pw2){err.textContent='Les mots de passe ne correspondent pas.';err.style.display='block';return;}
+  if(USERS_DB[email]){err.textContent='Cet email est déjà utilisé. Connectez-vous.';err.style.display='block';return;}
+
+  USERS_DB[email] = {name, email, pw, photo: photoDataUrl||null};
+  saveUsers();
+  currentUser = USERS_DB[email];
+  loadUserForm();
+}
+
+function login(){
+  const email = document.getElementById('log-email').value.trim();
+  const pw = document.getElementById('log-pw').value;
+  const err = document.getElementById('log-err');
+  err.style.display='none';
+  if(!USERS_DB[email] || USERS_DB[email].pw !== pw){
+    err.textContent='Email ou mot de passe incorrect.';
+    err.style.display='block';
+    return;
+  }
+  currentUser = USERS_DB[email];
+  loadUserForm();
+}
+
+function demoLogin(){
+  currentUser = {name:'Utilisateur Démo', email:'demo@fitpro.fr', photo:null};
+  loadUserForm();
+}
+
+function logout(){
+  currentUser = null;
+  photoDataUrl = null;
+  showPage('page-auth');
+}
+
+function loadUserForm(){
+  const top = document.getElementById('top-username');
+  const aw = document.getElementById('top-avatar-wrap');
+  top.textContent = currentUser.name.split(' ')[0];
+  if(currentUser.photo){
+    aw.innerHTML = `<img class="user-avatar" src="${currentUser.photo}">`;
+  } else {
+    const init = currentUser.name.charAt(0).toUpperCase();
+    aw.innerHTML = `<div class="user-avatar-init">${init}</div>`;
+  }
+  showPage('page-form');
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ==================== FORM ====================
+let selectedGoal = '';
+let currentGender = '';
+
+// Exercices fessiers injectés automatiquement pour les femmes (par semaine)
+// Ajoutés aux jours Jambes (index 0) et au 2e jour jambes/fessiers (index 3)
+const GLUTES_BONUS = [
+  [ // S1
+    E('Hip thrust barre','Dos sur banc, bassin monte haut, squeeze fort','3','12','75s','hip'),
+    E('Abductions machine','Assise, écarter les genoux vers l\'ext.','3','20','45s','machine'),
+    E('Pont fessier unilatéral','Au sol, jambe tendue levée, tenir 2s','3','15/jambe','30s','yoga'),
+  ],
+  [ // S2
+    E('Hip thrust haltère','Haltère sur les hanches, amplitude max','3','12','75s','hip'),
+    E('Kickback câble bas','Genou fléchi, fessier contracté en haut','3','15/jambe','45s','cable'),
+    E('Clamshell élastique','Bande genoux, rotation externe de hanche','3','20/côté','30s','band'),
+  ],
+  [ // S3
+    E('Hip thrust unilatéral','Une jambe tendue, bassin très haut','3','12/jambe','75s','hip'),
+    E('Abductions debout câble','Poulie basse, jambe s\'ouvre côté','3','15/jambe','45s','cable'),
+    E('Frog pump','Plantes de pied jointes au sol, squeeze','3','20','30s','yoga'),
+  ],
+  [ // S4
+    E('Barbell glute bridge','Barre sur hanches, pieds proches corps','4','12','75s','hip'),
+    E('Kickback quadrupédie lestée','Cheville lestée, genou à 90°','3','15/jambe','45s','yoga'),
+    E('Side-lying abduction','Allongée côté, jambe du dessus levée','3','20/côté','30s','yoga'),
+  ],
+];
+
+function selectGoal(g){
+  selectedGoal = g;
+  ['gain','loss'].forEach(id=>{
+    const el = document.getElementById('goal-'+id);
+    if(el) el.classList.toggle('selected', id===g);
+  });
+}
+
+function toggleGlutes(){
+  const gender = document.getElementById('gender').value;
+  const notice = document.getElementById('female-notice');
+  if(notice){ notice.style.display = gender==='f' ? 'flex' : 'none'; }
+}
+
+function generate(){
+  const age = parseInt(document.getElementById('age').value);
+  const gender = document.getElementById('gender').value;
+  const weight = parseFloat(document.getElementById('weight').value);
+  const height = parseFloat(document.getElementById('height').value);
+  const activity = parseFloat(document.getElementById('activity').value);
+  const err = document.getElementById('form-err');
+  if(!age||!gender||!weight||!height||!selectedGoal){err.style.display='block';return;}
+  err.style.display='none';
+  const bmr = gender==='m' ? 10*weight+6.25*height-5*age+5 : 10*weight+6.25*height-5*age-161;
+  const tdee = Math.round(bmr * activity);
+  const adj = selectedGoal==='gain' ? 300 : -400;
+  const targetCal = tdee + adj;
+  const bmi = Math.round((weight/(height/100)**2)*10)/10;
+  const bmiLabel = bmi<18.5?'Insuffisant':bmi<25?'Normal':bmi<30?'Surpoids':'Obésité';
+  const protein = Math.round(weight*(selectedGoal==='gain'?2.2:1.8));
+  const fat = Math.round(targetCal*0.25/9);
+  const carbs = Math.round((targetCal-protein*4-fat*9)/4);
+  currentGender = gender;
+  buildResult({age,gender,weight,height,bmi,bmiLabel,tdee,targetCal,adj,protein,fat,carbs,goal:selectedGoal});
+  showPage('page-result');
+}
+
+function goBack(){ showPage('page-form'); }
+
+// ==================== RESULT ====================
+function buildResult(d){
+  currentWeekIdx = 0;
+  const isFemale = d.gender === 'f';
+  const accent = d.goal==='gain' ? '#3b82f6' : '#ef4444';
+  const goalLabel = d.goal==='gain' ? 'Prise de masse' : 'Perte de poids';
+  const goalEmoji = d.goal==='gain' ? '💪' : '🔥';
+  const adjLabel = d.adj>0?`+${d.adj} kcal`:`${d.adj} kcal`;
+  const mealData = MEALS[d.goal];
+
+  // Header
+  let avatarHtml = currentUser&&currentUser.photo
+    ? `<img class="result-avatar" src="${currentUser.photo}">`
+    : `<div class="user-avatar-init" style="width:44px;height:44px;font-size:16px;border:2px solid rgba(255,255,255,0.3)">${(currentUser?currentUser.name:'U').charAt(0).toUpperCase()}</div>`;
+
+  document.getElementById('result-header').innerHTML = `
+    <div class="result-top-inner">
+      ${avatarHtml}
+      <div>
+        <p style="font-size:12px;opacity:0.65;color:#fff">Bonjour ${currentUser?currentUser.name.split(' ')[0]:''}!</p>
+        <p style="font-size:16px;font-weight:700;color:#fff">${goalEmoji} ${goalLabel}</p>
+        <p style="font-size:12px;color:rgba(255,255,255,0.55)">${d.weight}kg • ${d.height}cm • ${d.age} ans</p>
+      </div>
+      <span style="margin-left:auto;background:${accent};color:#fff;font-size:11px;padding:4px 10px;border-radius:12px;font-weight:700;flex-shrink:0">${adjLabel}</span>
+    </div>`;
+
+  // Stats
+  let html = `
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-val">${d.bmi}</div><div class="stat-lbl">IMC — ${d.bmiLabel}</div></div>
+    <div class="stat-card"><div class="stat-val">${d.tdee}</div><div class="stat-lbl">TDEE kcal/j</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:${accent}">${d.targetCal}</div><div class="stat-lbl">Cible kcal/j</div></div>
+  </div>
+  <div class="macro-bar">
+    <div class="macro-item p"><div class="macro-val">${d.protein}g</div><div class="macro-lbl">Protéines</div></div>
+    <div class="macro-item c"><div class="macro-val">${d.carbs}g</div><div class="macro-lbl">Glucides</div></div>
+    <div class="macro-item f"><div class="macro-val">${d.fat}g</div><div class="macro-lbl">Lipides</div></div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" id="tab-workout" onclick="switchTab('workout')"><i class="ti ti-barbell"></i> Entraînement</button>
+    <button class="tab-btn" id="tab-nutrition" onclick="switchTab('nutrition')"><i class="ti ti-salad"></i> Nutrition</button>
+    <button class="tab-btn" id="tab-tips" onclick="switchTab('tips')"><i class="ti ti-bulb"></i> Conseils</button>
+  </div>`;
+
+  // Workout tab — week selector + day tabs
+  const weeks = PROG[d.goal];
+  html += `<div id="workout-tab">`;
+  // Week pills
+  html += `<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none">`;
+  weeks.forEach((w,wi)=>{
+    const active = wi===0;
+    html += `<div id="wtab-${wi}" onclick="switchWeek(${wi},'${d.goal}')" style="flex-shrink:0;padding:6px 14px;border-radius:20px;border:1.5px solid ${active?accent:'#e2e8f0'};font-size:12px;cursor:pointer;background:${active?accent:'#fff'};color:${active?'#fff':'#64748b'};font-weight:${active?'700':'500'};white-space:nowrap">${w.label}</div>`;
+  });
+  html += `</div>`;
+  // Day tabs
+  html += `<div id="day-tabs-row" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none">`;
+  weeks[0].days.forEach((day,i)=>{
+    html += `<div class="day-tab${i===0?' active':''}${day.rest?' rest':''}" id="dtab-${i}" onclick="switchDay(${i},0,'${d.goal}')">${day.emoji} ${day.label}</div>`;
+  });
+  html += `</div>`;
+  html += `<div id="day-content">${buildDay(0,0,d.goal)}</div></div>`;
+
+  // Nutrition tab
+  html += `<div id="nutrition-tab" style="display:none">`;
+  mealData.meals.forEach(meal=>{
+    html += `<div class="meal-card">
+      <div class="meal-head"><i class="ti ${meal.icon}"></i><span>${meal.name}</span><span class="meal-kcal">${meal.kcal} kcal</span></div>`;
+    meal.foods.forEach(f=>{ html+=`<div class="food-row"><span class="food-name">${f.n}</span><span class="food-macro">${f.m}</span></div>`; });
+    html += `</div>`;
+  });
+  const totalK = mealData.meals.reduce((a,m)=>a+m.kcal,0);
+  html += `<div class="tip-card"><i class="ti ti-droplet"></i><div><h4>Hydratation</h4><p>Boire 2.5-3L d'eau/jour. Total estimé : <strong>${totalK} kcal/j</strong>. Adapte les portions à ta faim réelle.</p></div></div>`;
+  html += `</div>`;
+
+  // Tips tab
+  html += `<div id="tips-tab" style="display:none">`;
+  const baseTips = d.goal==='gain' ? [
+    {i:'ti-moon',t:'Sommeil',b:'7-9h par nuit. La croissance musculaire se fait pendant la récupération.'},
+    {i:'ti-trending-up',t:'Progression de charge',b:'Augmente les charges de 2.5kg dès que tu complètes toutes les séries.'},
+    {i:'ti-heart',t:'Échauffement',b:'10 min cardio léger + mobilité articulaire avant chaque séance.'},
+    {i:'ti-droplet',t:'Hydratation',b:'500ml minimum par heure d\'effort. La déshydratation réduit la performance de 20%.'},
+    {i:'ti-chart-line',t:'Suivi des progrès',b:'Note tes charges et répétitions à chaque séance. La progression se voit en chiffres.'},
+  ] : [
+    {i:'ti-run',t:'Cardio additionnel',b:'20-30 min de cardio zone 2 (marche rapide, vélo) en plus des séances 3x/sem.'},
+    {i:'ti-moon',t:'Sommeil',b:'Le manque de sommeil augmente la faim et favorise le stockage des graisses.'},
+    {i:'ti-scale',t:'Pesée hebdomadaire',b:'Se peser le matin à jeun, 1x/semaine. La tendance sur 2-3 semaines compte.'},
+    {i:'ti-meat',t:'Protéines en priorité',b:'Protéines à chaque repas pour préserver le muscle pendant le déficit.'},
+    {i:'ti-clock',t:'Patience',b:'0.5-1kg/sem est idéal. Plus rapide = perte musculaire. La durabilité prime.'},
+  ];
+  const glutesTips = isFemale ? [
+    {i:'ti-heart',t:'Squeeze en haut 🍑',b:'Contracte fort les fessiers en haut de chaque mouvement. Tiens 1-2 secondes — c\'est ça qui fait la différence.'},
+    {i:'ti-refresh',t:'Mind-muscle connection',b:'Visualise le fessier qui travaille avant chaque série. Cette connexion augmente l\'activation musculaire de 30%.'},
+    {i:'ti-ruler-2',t:'Mesures, pas la balance',b:'Prends ton tour de hanches et de cuisses chaque mois. Le corps change avant que la balance bouge.'},
+  ] : [];
+  baseTips.forEach(tip=>{
+    html+=`<div class="tip-card"><i class="ti ${tip.i}"></i><div><h4>${tip.t}</h4><p>${tip.b}</p></div></div>`;
+  });
+  glutesTips.forEach(tip=>{
+    html+=`<div class="tip-card pink"><i class="ti ${tip.i}"></i><div><h4>${tip.t}</h4><p>${tip.b}</p></div></div>`;
+  });
+  html += `</div>`;
+
+  document.getElementById('result-content').innerHTML = html;
+
+  // Style active day tab with correct accent color
+  const firstActive = document.querySelector('.day-tab.active');
+  if(firstActive){ firstActive.style.background=accent; firstActive.style.borderColor=accent; firstActive.style.color='#fff'; }
+}
+
+let currentWeekIdx = 0;
+
+function buildDay(dayIdx, weekIdx, goal){
+  const day = PROG[goal][weekIdx].days[dayIdx];
+  const accent = goal==='gain' ? '#3b82f6' : '#ef4444';
+  const isLegDay = dayIdx === 0; // Lundi = jambes dans tous les programmes
+  const isFemale = currentGender === 'f';
+  const glutesBonus = (isFemale && isLegDay) ? GLUTES_BONUS[weekIdx] || [] : [];
+
+  if(day.rest){
+    return `<div class="rest-day-view">
+      <i class="ti ti-moon"></i>
+      <h3>${day.name}</h3>
+      <p>${day.emoji} Profite du repos. Yoga doux, marche ou étirements bienvenus.</p>
+    </div>`;
+  }
+
+  const totalEx = day.ex.length + glutesBonus.length;
+  const dayName = (isFemale && isLegDay) ? day.name + ' & Fessiers 🍑' : day.name;
+
+  let h = `<div class="day-header">
+    <div class="day-header-emoji">${day.emoji}</div>
+    <div class="day-header-info">
+      <h3>${dayName}</h3>
+      <p>${totalEx} exercices • ~60-80 min</p>
+    </div>
+  </div>`;
+
+  const renderEx = (ex, badge) => {
+    const photoUrl = PHOTOS[ex.p] || PHOTOS.gym;
+    return `<div class="ex-card">
+      <img class="ex-photo" src="${photoUrl}" alt="${ex.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="ex-photo-placeholder" style="display:none">🏋️</div>
+      <div class="ex-body">
+        <div class="ex-info">
+          <div class="ex-name">${ex.name}${badge||''}</div>
+          <div class="ex-tip">${ex.tip}</div>
+        </div>
+        <div class="ex-sets-col">
+          <div class="ex-sets-big" style="color:${badge?'#ec4899':accent}">${ex.sets}×</div>
+          <div class="ex-reps">${ex.reps} reps</div>
+          <div class="ex-rest">repos ${ex.rest}</div>
+        </div>
+      </div>
+    </div>`;
+  };
+
+  day.ex.forEach(ex => { h += renderEx(ex, ''); });
+
+  if(glutesBonus.length){
+    h += `<div style="display:flex;align-items:center;gap:8px;margin:12px 0 8px;padding:8px 12px;background:#fdf2f8;border-radius:10px;border:1px solid #f9a8d4">
+      <span style="font-size:16px">🍑</span>
+      <span style="font-size:12px;font-weight:700;color:#9d174d">Exercices Fessiers — ajoutés automatiquement</span>
+    </div>`;
+    glutesBonus.forEach(ex => { h += renderEx(ex, ' 🍑'); });
+  }
+
+  return h;
+}
+
+function switchDay(dayIdx, weekIdx, goal){
+  const accent = goal==='gain' ? '#3b82f6' : '#ef4444';
+  document.querySelectorAll('.day-tab').forEach((t,idx)=>{
+    const active = idx===dayIdx;
+    t.classList.toggle('active', active);
+    t.style.background = active ? accent : '';
+    t.style.borderColor = active ? accent : '';
+    t.style.color = active ? '#fff' : '';
+    // update onclick to carry current week
+    t.setAttribute('onclick', `switchDay(${idx},${weekIdx},'${goal}')`);
+  });
+  document.getElementById('day-content').innerHTML = buildDay(dayIdx, weekIdx, goal);
+}
+
+function switchWeek(weekIdx, goal){
+  currentWeekIdx = weekIdx;
+  const accent = goal==='gain' ? '#3b82f6' : '#ef4444';
+  const weeks = PROG[goal];
+  // Update week pills
+  weeks.forEach((_,wi)=>{
+    const el = document.getElementById('wtab-'+wi);
+    if(!el) return;
+    const active = wi===weekIdx;
+    el.style.background = active ? accent : '#fff';
+    el.style.borderColor = active ? accent : '#e2e8f0';
+    el.style.color = active ? '#fff' : '#64748b';
+    el.style.fontWeight = active ? '700' : '500';
+  });
+  // Rebuild day tabs for new week
+  const dayTabsRow = document.getElementById('day-tabs-row');
+  dayTabsRow.innerHTML = '';
+  weeks[weekIdx].days.forEach((day,i)=>{
+    const el = document.createElement('div');
+    el.className = 'day-tab' + (i===0?' active':'') + (day.rest?' rest':'');
+    el.id = 'dtab-'+i;
+    el.textContent = day.emoji+' '+day.label;
+    el.setAttribute('onclick', `switchDay(${i},${weekIdx},'${goal}')`);
+    if(i===0){ el.style.background=accent; el.style.borderColor=accent; el.style.color='#fff'; }
+    dayTabsRow.appendChild(el);
+  });
+  // Show first day of new week
+  document.getElementById('day-content').innerHTML = buildDay(0, weekIdx, goal);
+}
+
+function switchTab(t){
+  ['workout','nutrition','tips'].forEach(tab=>{
+    document.getElementById(tab+'-tab').style.display = tab===t ? 'block' : 'none';
+    document.getElementById('tab-'+tab).classList.toggle('active', tab===t);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Données utilisateur générées à l'exécution
+backend/fitpro.db
+cli/*.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# Claude
+.claude/
